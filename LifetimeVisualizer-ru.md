@@ -80,7 +80,19 @@ static class Program
     }
 }
 ````
-Для проверки открываем и закрываем экземпляры окна `MethodWindow`.
+- Здесь библиотека `Net.Leksi.WpfMarkup` публикует событие на создание экземпляров её классов.
+- Классы `ObjectEditor` - расширение `UserConttrol` и `PropertyTemplateSelector` - расширение `DataTemplateSelector` вызывают трассировку из конструкторов, так как мы имеем к ним доступ в тестируемом проекте, но создаются они вне нашего контроля.
+````
+    public PropertyTemplateSelector() 
+    {
+        if (Application.Current.TryFindResource("LifetimeObserver") is LifetimeObserver lto)
+        {
+            lto.TraceObject(this);
+        }
+    }
+````
+- Класс `MethodWindow` - окно WPF  получаем из поставщика сервисов приложения, поэтому трассировка для его экземпляров запускается автоматически.
+Для проверки открываем, держим несколько секунд и закрываем экземпляры окна `MethodWindow`. Видим, что количества объектов достаточно стабильны.
 
 ![Example](https://github.com/user-attachments/assets/e668a640-5336-4b29-85e5-a5f71c879da4)
 
