@@ -1,6 +1,6 @@
 Приветствую на странице библиотеки **Net.Leksi.LifetimeVisualizer**!
 
-[Обзор](Обзор) ● [LifetimeVisualizer](LifetimeOVisualizer-ru)
+[Обзор](Обзор) ● [LifetimeVisualizer](LifetimeVisualizer-ru)
 
 Welcome to the **Net.Leksi.LifetimeVisualizer** library page!
 
